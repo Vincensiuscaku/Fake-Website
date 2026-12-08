@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Halaman Profil Sederhana</title>
+<meta name="claude:search" content="Halaman web statis satu halaman berbahasa Indonesia untuk profil pribadi atau portofolio. Berisi bagian perkenalan, tentang saya, daftar proyek, dan kontak. Tampilan bersih dengan tipografi besar, mendukung mode terang dan gelap. Cocok sebagai template landing page atau personal website.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=Literata:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f1f4f2;
+    --surface: #e4eae6;
+    --ink: #17302b;
+    --muted: #4f655f;
+    --accent: #c4571a;
+    --line: #b9c7c0;
+    --on-accent: #ffffff;
+    --head: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+    --body: "Literata", Georgia, "Times New Roman", serif;
+    box-sizing: border-box;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #101c19;
+      --surface: #182925;
+      --ink: #e6efeb;
+      --muted: #9db3ab;
+      --accent: #f08a4b;
+      --line: #2c423c;
+      --on-accent: #101c19;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #101c19;
+    --surface: #182925;
+    --ink: #e6efeb;
+    --muted: #9db3ab;
+    --accent: #f08a4b;
+    --line: #2c423c;
+    --on-accent: #101c19;
+    color-scheme: dark;
+  }
+  html { scroll-padding-top: env(safe-area-inset-top, 0px); scroll-behavior: smooth; }
+  *, *::before, *::after { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--body);
+    font-size: 1.0625rem;
+    line-height: 1.7;
+  }
+  a { color: inherit; }
+  a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+  .wrap { max-width: 62rem; margin: 0 auto; padding: 0 1.5rem; }
+
+  header.top { border-bottom: 1px solid var(--line); }
+  header.top .wrap { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding-top: 1rem; padding-bottom: 1rem; flex-wrap: wrap; }
+  .brand { font-family: var(--head); font-weight: 700; text-decoration: none; }
+  nav { display: flex; gap: 1.25rem; font-family: var(--head); font-weight: 500; }
+  nav a { text-decoration: none; color: var(--muted); }
+  nav a:hover { color: var(--accent); }
+
+  .hero { padding: clamp(3rem, 10vw, 7rem) 0 clamp(2.5rem, 8vw, 5rem); }
+  .hero h1 {
+    font-family: var(--head);
+    font-weight: 700;
+    font-size: clamp(2.75rem, 11vw, 7.5rem);
+    line-height: 0.95;
+    letter-spacing: -0.03em;
+    margin: 0 0 1.5rem;
+    max-width: 14ch;
+  }
+  .hero p { max-width: 38rem; font-size: 1.25rem; color: var(--muted); margin: 0 0 2rem; }
+  .btn {
+    display: inline-block;
+    font-family: var(--head);
+    font-weight: 700;
+    background: var(--accent);
+    color: var(--on-accent);
+    padding: 0.8rem 1.4rem;
+    border-radius: 0.4rem;
+    text-decoration: none;
+  }
+  .btn:hover { filter: brightness(1.08); }
+
+  section { padding: clamp(2.5rem, 7vw, 4.5rem) 0; border-top: 1px solid var(--line); }
+  section h2 { font-family: var(--head); font-size: clamp(1.6rem, 4vw, 2.25rem); letter-spacing: -0.01em; margin: 0 0 1.25rem; }
+  .cols { display: grid; grid-template-columns: 1fr; gap: 2rem; }
+  @media (min-width: 52rem) { .cols { grid-template-columns: 1fr 2fr; } }
+  .prose { max-width: 38rem; }
+  .prose p { margin: 0 0 1rem; }
+
+  .projects { list-style: none; margin: 0; padding: 0; display: grid; gap: 1px; background: var(--line); border: 1px solid var(--line); }
+  .projects li { background: var(--bg); padding: 1.25rem 1.5rem; display: grid; gap: 0.25rem; }
+  @media (min-width: 40rem) { .projects li { grid-template-columns: 12rem 1fr; gap: 1.5rem; } }
+  .projects h3 { font-family: var(--head); margin: 0; font-size: 1.15rem; }
+  .projects p { margin: 0; color: var(--muted); }
+
+  .contact { background: var(--surface); }
+  .contact ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.5rem; }
+  .contact a { color: var(--ink); text-decoration-color: var(--accent); text-underline-offset: 4px; text-decoration-thickness: 2px; }
+
+  footer { padding: 1.5rem 0; color: var(--muted); font-size: 0.95rem; border-top: 1px solid var(--line); }
+</style>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="#atas">Nama Anda</a>
+      <nav aria-label="Navigasi utama">
+        <a href="#tentang">Tentang</a>
+        <a href="#proyek">Proyek</a>
+        <a href="#kontak">Kontak</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="atas">
+    <div class="wrap hero">
+      <h1>Halo, saya Nama Anda.</h1>
+      <p>Saya membuat hal-hal yang berguna dan mudah dipahami. Ganti kalimat ini dengan satu kalimat singkat tentang pekerjaan atau minat Anda.</p>
+      <a class="btn" href="#proyek">Lihat proyek saya</a>
+    </div>
+
+    <section id="tentang">
+      <div class="wrap cols">
+        <h2>Tentang saya</h2>
+        <div class="prose">
+          <p>Tulis dua atau tiga kalimat tentang latar belakang Anda: apa yang sedang dipelajari, dikerjakan, atau ingin dicapai.</p>
+          <p>Tambahkan satu hal pribadi, misalnya hobi atau topik yang Anda sukai, supaya pengunjung merasa mengenal Anda.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="proyek">
+      <div class="wrap">
+        <h2>Proyek</h2>
+        <ul class="projects">
+          <li>
+            <h3>Proyek pertama</h3>
+            <p>Jelaskan dalam satu kalimat apa proyek ini dan untuk siapa.</p>
+          </li>
+          <li>
+            <h3>Proyek kedua</h3>
+            <p>Jelaskan hasil atau manfaat yang dihasilkan proyek ini.</p>
+          </li>
+          <li>
+            <h3>Proyek ketiga</h3>
+            <p>Tambahkan tautan atau tahun pengerjaan bila perlu.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="kontak" class="contact">
+      <div class="wrap cols">
+        <h2>Kontak</h2>
+        <div class="prose">
+          <p>Ingin berdiskusi atau berkolaborasi? Hubungi saya lewat:</p>
+          <ul>
+            <li>Email: <a href="mailto:email@contoh.com">email@contoh.com</a></li>
+            <li>Instagram: <a href="#kontak">@namaanda</a></li>
+            <li>LinkedIn: <a href="#kontak">linkedin.com/in/namaanda</a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">© 2026 Nama Anda. Semua hak dilindungi.</div>
+  </footer>
+</body>
+</html>
